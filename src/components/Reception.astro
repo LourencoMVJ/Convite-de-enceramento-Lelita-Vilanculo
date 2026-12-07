@@ -12,6 +12,7 @@ import Ornament from './Ornament.astro';
     <div class="eyebrow name">{EVENT.honoree}</div>
   </header>
   <div class="stage">
+    <img class="wreath" src={a('images/reception/golden-laurel-wreath.webp')} alt="" aria-hidden="true" width="900" height="797" />
     <button class="envelope" id="envelope" type="button" aria-label="Toque no envelope para abrir o convite">
       <span class="inside" aria-hidden="true"></span>
       <span class="card" aria-hidden="true"></span>
@@ -36,7 +37,11 @@ import Ornament from './Ornament.astro';
   .head :global(.ornament) { margin: clamp(6px, 1.6svh, 18px) auto; }
   .name { margin-top: clamp(8px, 1.6svh, 16px); font-size: clamp(9px, 1.5svh, 11px); letter-spacing: .2em; line-height: 1.6; }
   .stage { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; container-type: size; }
-  .envelope { --v: 8% 10%; position: relative; width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; cursor: pointer;
+  .stage > * { grid-area: 1 / 1; }
+  .wreath { width: min(106cqw, 118cqh); height: auto; aspect-ratio: 1245 / 1102; object-fit: contain; pointer-events: none;
+    filter: drop-shadow(0 10px 18px #0009); transition: transform .9s ease, opacity .7s ease; animation: wreath-in 1.1s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes wreath-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+  .envelope { --v: 8% 10%; position: relative; z-index: 1; width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; cursor: pointer;
     perspective: 1100px; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 20px 26px #000a);
     transition: transform .7s cubic-bezier(.16,1,.3,1), opacity .6s ease; }
   .envelope:focus-visible { outline-offset: 8px; }
@@ -63,9 +68,10 @@ import Ornament from './Ornament.astro';
   .opening.opening-out .flap { transform: rotateX(-105deg); opacity: 0; }
   .opening.opening-out .card { transform: translateY(-34%); }
   .opening.opening-out .envelope { cursor: default; }
+  .opening.opening-out .wreath { transform: scale(1.08); }
   .opening.opening-leave { opacity: 0; }
   .opening.opening-leave .envelope { transform: scale(1.03); }
-  @media (prefers-reduced-motion: reduce) { .seal { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .seal, .wreath { animation: none; } }
   @media (min-width: 700px) { .opening { height: calc(100svh - 48px); border-radius: 22px; } }
 </style>
 <style is:global>
