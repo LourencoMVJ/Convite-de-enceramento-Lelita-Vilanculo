@@ -1,0 +1,33 @@
+---
+const a = (p: string) => `${import.meta.env.BASE_URL}assets/${p}`;
+import { EVENT } from '../config';
+import Ornament from './Ornament.astro';
+---
+<section class="honour">
+  <div class="hero-image" role="img" aria-label="Formandos em uniforme azul alinhados em formatura"
+    style={`--img:url(${a('images/celebration/ceremonial-formation.webp')})`}>
+    <img class="emblem" src={a('images/honour/institutional-emblem.webp')} alt="Emblema da Polícia de Moçambique" width="512" height="512" />
+  </div>
+  <div class="copy">
+    <div class="eyebrow">Polícia de Moçambique</div>
+    <Ornament />
+    <h1>Festa de<br />Encerramento</h1>
+    <div class="eyebrow edition">{EVENT.edition}</div>
+    <p>Os formandos têm a honra de convidá-lo para celebrar a conclusão de uma etapa marcada pela disciplina, dedicação e superação.</p>
+    <div class="script">Contamos com a sua presença!</div>
+    <p class="note">Celebração privada dos formandos</p>
+  </div>
+</section>
+<style>
+  .honour { position: relative; padding: 0; text-align: center; overflow: hidden; border-bottom: 1px solid #c8ac7830; }
+  .hero-image { height: 400px; position: relative; background: var(--img) 28% center/cover; }
+  .hero-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0d192699, transparent 28%, transparent 55%, var(--navy)); }
+  .emblem { position: absolute; z-index: 2; top: 22px; left: 50%; width: 76px; height: 76px; margin-left: -38px; object-fit: cover; border-radius: 50%;
+    box-shadow: 0 6px 20px #000a; border: 2px solid #e7cb8e; }
+  .copy { position: relative; z-index: 2; margin-top: -72px; padding: 0 25px; }
+  h1 { color: var(--gold); font-size: clamp(34px, 8.6vw, 46px); text-transform: uppercase; }
+  .edition { margin: 14px 0 22px; letter-spacing: .4em; }
+  p { margin: 0 0 22px; color: var(--ivory); }
+  .note { margin: 22px 0 0; }
+  .honour { padding-bottom: 56px; }
+</style>

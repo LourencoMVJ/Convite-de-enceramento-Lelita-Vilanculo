@@ -1,0 +1,103 @@
+---
+const a = (p: string) => `${import.meta.env.BASE_URL}assets/${p}`;
+import { EVENT } from '../config';
+import Ornament from './Ornament.astro';
+---
+<section class="rsvp" id="rsvp-section">
+  <img class="icon-gold" src={a('ornaments/calendar-check.svg')} alt="" aria-hidden="true" />
+  <h2>Confirmação<br />de presença</h2>
+  <Ornament />
+  <p>Confirme a sua presença na festa de encerramento.</p>
+
+  <form id="rsvp" novalidate>
+    <label class="field">
+      <span class="lbl">Nome completo <b>*</b></span>
+      <span class="control">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <input id="name" type="text" autocomplete="name" required minlength="2" maxlength="100" placeholder="Ex.: Joaquim M. Tembe" />
+      </span>
+    </label>
+
+    <fieldset>
+      <legend class="lbl">Estará presente? <b>*</b></legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="attendance" value="yes" required />
+          <img src={a('ornaments/check.svg')} alt="" aria-hidden="true" /><span>Sim, estarei presente</span></label>
+        <label class="choice"><input type="radio" name="attendance" value="no" />
+          <i aria-hidden="true"></i><span>Não poderei comparecer</span></label>
+      </div>
+    </fieldset>
+
+    <div id="companions" class="field">
+      <span class="lbl" id="companions-label">N.º de acompanhantes</span>
+      <div class="stepper" role="group" aria-labelledby="companions-label">
+        <button type="button" id="minus" aria-label="Diminuir acompanhantes"><img src={a('ornaments/minus.svg')} alt="" /></button>
+        <output id="number" aria-live="polite">0</output>
+        <button type="button" id="plus" aria-label="Aumentar acompanhantes"><img src={a('ornaments/plus.svg')} alt="" /></button>
+      </div>
+      <span class="hint">Máximo de {EVENT.maxCompanions}.</span>
+    </div>
+
+    <label class="field">
+      <span class="lbl">Observações (opcional)</span>
+      <span class="control area">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
+        <textarea id="notes" rows="3" maxlength="500" placeholder="Ex.: Restrição alimentar, etc."></textarea>
+      </span>
+    </label>
+
+    <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <button class="btn" id="submit" type="submit"><img class="on-gold" src={a('ornaments/send.svg')} alt="" aria-hidden="true" width="18" height="18" /> Confirmar presença</button>
+  </form>
+
+  <div id="success" class="success" hidden role="status" tabindex="-1">
+    <img class="icon-gold" src={a('ornaments/check.svg')} alt="" aria-hidden="true" />
+    <h3 id="success-title">Resposta registada.</h3>
+    <p class="muted" id="success-text">Obrigado pela sua resposta.</p>
+    <button id="edit" class="btn outline" type="button">Alterar resposta</button>
+  </div>
+
+  <div class="crest" aria-hidden="true">
+    <img class="wreath" src={a('ornaments/golden-laurels.svg')} alt="" />
+    <img class="crest-emblem" src={a('images/honour/institutional-emblem.webp')} alt="" width="512" height="512" />
+  </div>
+</section>
+<style>
+  .rsvp { text-align: center; padding: 64px 26px 56px; border-bottom: 1px solid #c8ac7830; background: radial-gradient(ellipse at 100% 0, #243f5955, transparent 65%), var(--navy); }
+  form { text-align: left; margin-top: 28px; display: grid; gap: 18px; }
+  .field, fieldset { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .lbl { font-size: 13px; font-weight: 600; padding: 0; }
+  .lbl b { color: var(--gold); }
+  .control { position: relative; display: block; }
+  .control svg { position: absolute; left: 14px; top: 13px; width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  input[type=text], textarea { display: block; width: 100%; border: 1px solid #a4bdd266; border-radius: 8px; padding: 13px 13px 13px 46px; background: #0d1926; color: var(--ivory); transition: border-color .2s, box-shadow .2s; resize: vertical; }
+  input[type=text]::placeholder, textarea::placeholder { color: #a4bdd2a0; }
+  input[type=text]:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #c8ac7822; outline: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 8px; min-height: 52px; border: 1px solid #a4bdd266; border-radius: 8px;
+    font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; background: #0d1926; transition: background .2s, color .2s, border-color .2s; }
+  .choice input { position: absolute; opacity: 0; inset: 0; }
+  .choice img { width: 18px; height: 18px; display: none; }
+  .choice i { width: 16px; height: 16px; border: 1.5px solid var(--light); border-radius: 50%; flex: none; }
+  .choice:has(input:checked) { background: var(--gold-gradient); color: var(--navy); border-color: var(--gold); }
+  .choice:has(input:checked) img { display: block; filter: brightness(0.15); }
+  .choice:has(input:checked) i { display: none; }
+  .choice:has(input:focus-visible) { outline: 2px solid var(--light); outline-offset: 3px; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; border: 1px solid #a4bdd266; border-radius: 8px; background: #0d1926; }
+  .stepper button { width: 56px; height: 46px; border: 0; background: transparent; display: grid; place-items: center; }
+  .stepper button img { width: 20px; height: 20px; }
+  .stepper button:disabled { opacity: .3; cursor: not-allowed; }
+  output { font-size: 17px; }
+  .on-gold { filter: brightness(0.15); }
+  .hint { font-size: 11px; color: var(--light); }
+  .error { color: #ffb4a8; font-size: 13px; text-align: center; }
+  .success { padding: 28px 0 8px; display: grid; gap: 10px; justify-items: center; }
+  .success h3 { color: var(--gold); }
+  .success .btn { margin-top: 14px; max-width: 240px; }
+  .crest { position: relative; margin: 40px auto 0; width: 150px; opacity: .55; }
+  .wreath { width: 100%; height: auto; display: block; }
+  .crest-emblem { position: absolute; left: 50%; top: 52%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; object-fit: cover; filter: grayscale(.4); }
+</style>

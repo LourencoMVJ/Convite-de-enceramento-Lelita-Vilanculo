@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Reception from '../components/Reception.astro';
+import Honour from '../components/Honour.astro';
+import Celebration from '../components/Celebration.astro';
+import Venue from '../components/Venue.astro';
+import Rsvp from '../components/Rsvp.astro';
+import { EVENT } from '../config';
+---
+<Layout title={`${EVENT.title} | Convite`}>
+  <Reception />
+  <main id="invitation" hidden tabindex="-1">
+    <Honour />
+    <Celebration />
+    <Venue />
+    <Rsvp />
+    <footer>Honra · Disciplina · Mérito<br />Convite privado</footer>
+  </main>
+  <script>
+    import '../scripts/main';
+  </script>
+</Layout>
+<style>
+  footer { text-align: center; padding: 26px; font-size: 11px; color: var(--light); }
+</style>

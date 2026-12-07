@@ -1,0 +1,38 @@
+---
+const a = (p: string) => `${import.meta.env.BASE_URL}assets/${p}`;
+import Ornament from './Ornament.astro';
+---
+<section class="celebration">
+  <img class="icon-gold" src={a('ornaments/calendar.svg')} alt="" aria-hidden="true" />
+  <div class="eyebrow">O grande dia</div>
+  <Ornament />
+  <div class="date">
+    <div id="weekday" class="eyebrow">—</div>
+    <div class="day" id="day">—</div>
+    <div class="month" id="month">—</div>
+    <div class="year" id="year">—</div>
+  </div>
+  <div class="eyebrow">Início às</div>
+  <div class="time" id="hour">—</div>
+  <Ornament />
+  <div class="eyebrow">Contagem decrescente</div>
+  <div class="countdown" role="timer" aria-live="off">
+    <div><strong id="days">00</strong><small>Dias</small></div>
+    <div><strong id="hours">00</strong><small>Horas</small></div>
+    <div><strong id="mins">00</strong><small>Min</small></div>
+    <div><strong id="secs">00</strong><small>Seg</small></div>
+  </div>
+  <p class="note" id="countnote">Data demonstrativa</p>
+</section>
+<style>
+  .celebration { position: relative; text-align: center; padding: 64px 26px; border-bottom: 1px solid #c8ac7830; background: radial-gradient(ellipse at 100% 0, #243f5955, transparent 65%), var(--navy); }
+  .date { font-variant-numeric: lining-nums; margin: 28px auto; border: 1px solid #c8ac7855; border-radius: 12px; padding: 22px; max-width: 260px; background: #0d1926a0; }
+  .day { font: 600 100px/.9 var(--serif); color: var(--gold); }
+  .month { font: 44px/1 var(--serif); text-transform: uppercase; color: var(--gold); }
+  .year { font: 30px var(--serif); letter-spacing: .2em; }
+  .time { font-variant-numeric: lining-nums; font: 48px var(--serif); color: var(--gold); }
+  .countdown { font-variant-numeric: lining-nums; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 24px 0; }
+  .countdown div { border: 1px solid #c8ac7855; border-radius: 8px; padding: 12px 2px; background: #0d1926a0; }
+  .countdown strong { display: block; font: 30px var(--serif); color: var(--gold); font-variant-numeric: tabular-nums; }
+  .countdown small { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+</style>
