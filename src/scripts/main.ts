@@ -19,10 +19,6 @@ $('day').textContent = fmt({ day: '2-digit' });
 $('month').textContent = fmt({ month: 'short' }).replace('.', '');
 $('year').textContent = fmt({ year: 'numeric' });
 $('hour').textContent = fmt({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-$('venueName').textContent = EVENT.venue;
-$('address').textContent = EVENT.address;
-const mapQuery = EVENT.venue === 'Local a confirmar' ? EVENT.address : `${EVENT.venue}, ${EVENT.address}`;
-$<HTMLAnchorElement>('map').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
 function tick() {
   const s = Math.max(0, Math.floor((eventDate.getTime() - Date.now()) / 1000));
