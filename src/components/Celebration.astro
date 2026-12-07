@@ -8,8 +8,7 @@ import Ornament from './Ornament.astro';
   <Ornament />
   <div class="date">
     <div id="weekday" class="eyebrow">—</div>
-    <div class="day" id="day">—</div>
-    <div class="month" id="month">—</div>
+    <div class="dm"><span class="day" id="day">—</span><span class="month" id="month">—</span></div>
     <div class="year" id="year">—</div>
   </div>
   <div class="eyebrow">Início às</div>
@@ -22,17 +21,18 @@ import Ornament from './Ornament.astro';
     <div><strong id="mins">00</strong><small>Min</small></div>
     <div><strong id="secs">00</strong><small>Seg</small></div>
   </div>
-  <p class="note" id="countnote">Data demonstrativa</p>
+  <p class="note" id="countnote" hidden></p>
 </section>
 <style>
   .celebration { position: relative; text-align: center; padding: 64px 26px; border-bottom: 1px solid #c8ac7830; background: radial-gradient(ellipse at 100% 0, #243f5955, transparent 65%), var(--navy); }
-  .date { font-variant-numeric: lining-nums; margin: 28px auto; border: 1px solid #c8ac7855; border-radius: 12px; padding: 22px; max-width: 260px; background: #0d1926a0; }
-  .day { font: 600 100px/.9 var(--serif); color: var(--gold); }
-  .month { font: 44px/1 var(--serif); text-transform: uppercase; color: var(--gold); }
-  .year { font: 30px var(--serif); letter-spacing: .2em; }
-  .time { font-variant-numeric: lining-nums; font: 48px var(--serif); color: var(--gold); }
+  .date { font-variant-numeric: lining-nums; margin: 28px auto; border: 1px solid #c8ac7855; border-radius: 12px; padding: 22px; max-width: 300px; background: #0d1926a0; }
+  .dm { display: flex; align-items: baseline; justify-content: center; gap: 14px; margin: 6px 0 4px; color: var(--gold); }
+  .day { font: 600 68px/1 var(--numerals); }
+  .month { font: 500 34px/1 var(--numerals); text-transform: uppercase; }
+  .year { font: 500 24px var(--numerals); letter-spacing: .24em; padding-left: .2em; }
+  .time { font: 500 40px var(--numerals); color: var(--gold); }
   .countdown { font-variant-numeric: lining-nums; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 24px 0; }
   .countdown div { border: 1px solid #c8ac7855; border-radius: 8px; padding: 12px 2px; background: #0d1926a0; }
-  .countdown strong { display: block; font: 30px var(--serif); color: var(--gold); font-variant-numeric: tabular-nums; }
+  .countdown strong { display: block; font: 500 26px/1.3 var(--numerals); color: var(--gold); font-variant-numeric: tabular-nums; }
   .countdown small { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
 </style>

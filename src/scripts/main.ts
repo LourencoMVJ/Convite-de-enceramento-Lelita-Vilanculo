@@ -31,7 +31,9 @@ function tick() {
     ['mins', Math.floor((s % 3600) / 60)], ['secs', s % 60],
   ];
   for (const [id, v] of parts) $(id).textContent = String(v).padStart(2, '0');
-  $('countnote').textContent = s === 0 ? 'A data do evento chegou.' : 'Data demonstrativa';
+  const note = $('countnote');
+  note.hidden = s !== 0;
+  if (s === 0) note.textContent = 'A data do evento chegou.';
 }
 tick();
 setInterval(tick, 1000);

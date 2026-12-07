@@ -9,6 +9,7 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: Manrope, Arial, sans-serif;
   --script: 'Pinyon Script', Georgia, serif;
+  --numerals: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --gold-gradient: linear-gradient(120deg, #a7854d, #f1ddb2 50%, #c8ac78);
 }
 * { box-sizing: border-box; }
