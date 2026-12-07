@@ -5,4 +5,5 @@ export default defineConfig({
   site: 'https://lourencomvj.github.io',
   base: '/Convite-de-enceramento-Lelita-Vilanculo',
   trailingSlash: 'always',
+  devToolbar: { enabled: false },
 });

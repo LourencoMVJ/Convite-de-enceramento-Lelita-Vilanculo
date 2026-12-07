@@ -5,29 +5,46 @@ import { EVENT } from '../config';
 import Ornament from './Ornament.astro';
 ---
 <section id="opening" class="opening" style={`--silk:url(${a('images/backgrounds/midnight-ceremonial-silk.webp')})`}>
-  <div class="eyebrow">Convite especial</div>
-  <Ornament />
-  <h1>Festa de<br />Encerramento</h1>
-  <div class="eyebrow">{EVENT.edition}</div>
-  <div class="envelope" aria-hidden="true">
-    <img class="envelope-img" src={a('images/reception/ceremonial-envelope.webp')} alt="" width="1100" height="733" />
-    <div class="seal"><img src={a("images/honour/institutional-emblem.webp")} alt="" width="512" height="512" /></div>
+  <header class="head">
+    <div class="eyebrow">Convite especial</div>
+    <Ornament />
+    <h1>Festa de<br />Graduação</h1>
+    <div class="eyebrow name">{EVENT.honoree}</div>
+  </header>
+  <div class="stage">
+    <div class="envelope" aria-hidden="true">
+      <img class="envelope-img" src={a('images/reception/ceremonial-envelope.webp')} alt="" width="1100" height="733" />
+      <div class="seal"><img src={a('images/honour/institutional-emblem.webp')} alt="" width="512" height="512" /></div>
+    </div>
   </div>
-  <p id="greeting" class="muted">Temos a honra de convidá-lo.</p>
-  <button class="btn outline" id="open" type="button">Abrir convite <span aria-hidden="true">›</span></button>
-  <div class="eyebrow">Honra · Disciplina · Mérito</div>
+  <footer class="foot">
+    <p id="greeting" class="muted">Temos a honra de convidá-lo.</p>
+    <button class="btn outline" id="open" type="button">Abrir convite <span aria-hidden="true">›</span></button>
+  </footer>
 </section>
 <style>
-  .opening { position: relative; min-height: 100svh; display: grid; align-content: center; gap: 20px; padding: 36px 24px; text-align: center;
+  /* Ocupa exactamente o ecrã (sem scroll) em qualquer dispositivo. */
+  .opening { position: relative; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    gap: clamp(8px, 2svh, 20px); padding: clamp(28px, 6svh, 56px) 24px clamp(24px, 5svh, 48px); text-align: center; overflow: hidden;
     background: linear-gradient(180deg, #07121ecc, #0d192699 40%, #07121ee6), var(--silk) center/cover; }
   .opening::before { content: ''; position: absolute; inset: 12px; border: 1px solid #c8ac7855; pointer-events: none; }
-  h1 { font-size: clamp(36px, 9vw, 52px); text-transform: uppercase; color: var(--gold); }
-  .envelope { position: relative; width: 100%; margin: 22px auto; filter: drop-shadow(0 24px 30px #000a); transition: transform .7s cubic-bezier(.16,1,.3,1), opacity .6s; }
-  .envelope-img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .head, .foot { width: 100%; flex: none; }
+  h1 { font-size: clamp(26px, min(9vw, 6.2svh), 52px); text-transform: uppercase; color: var(--gold); }
+  .head :global(.ornament) { margin: clamp(6px, 1.6svh, 18px) auto; }
+  .name { margin-top: clamp(8px, 1.6svh, 16px); font-size: clamp(9px, 1.5svh, 11px); letter-spacing: .2em; line-height: 1.6; }
+  .stage { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; container-type: size; }
+  .envelope { position: relative; width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; filter: drop-shadow(0 20px 26px #000a);
+    transition: transform .7s cubic-bezier(.16,1,.3,1), opacity .6s; }
+  .envelope-img { width: 100%; height: 100%; display: block; border-radius: 4px; object-fit: contain; }
   .seal { position: absolute; width: 25%; aspect-ratio: 1; left: 37.5%; top: 36%; border-radius: 50%; overflow: hidden;
     box-shadow: 0 5px 14px #000a; transition: transform .6s, opacity .4s; }
   .seal img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .opening :global(.btn) { max-width: 270px; margin: auto; border-radius: 40px; }
+  .foot p { margin-bottom: clamp(8px, 2svh, 18px); font-size: clamp(13px, 2svh, 15px); }
+  .foot :global(.btn) { max-width: 270px; min-height: clamp(44px, 6.5svh, 52px); margin: auto; border-radius: 40px; }
   .opening.opening-out .envelope { transform: translateY(-14px) scale(1.08); opacity: 0; }
   .opening.opening-out .seal { transform: scale(1.4) rotate(18deg); opacity: 0; }
+  @media (min-width: 700px) { .opening { height: calc(100svh - 48px); border-radius: 22px; } }
+</style>
+<style is:global>
+  body:has(#opening:not([hidden])) { overflow: hidden; }
 </style>
