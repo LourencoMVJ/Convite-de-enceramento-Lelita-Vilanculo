@@ -68,3 +68,29 @@ function finish(attendance: 'yes' | 'no', demo: boolean) {
 }
 
 $('edit').addEventListener('click', () => { $('success').hidden = true; form.hidden = false; });
+
+/* ---------- Encaixe no ecrã (sem scroll em qualquer telemóvel) ---------- */
+const MIN_ZOOM = 0.5;
+const fitEl = document.getElementById('fit') as HTMLElement | null;
+function fitToScreen() {
+  if (!fitEl) return;
+  fitEl.style.zoom = '1';
+  const frame = innerWidth >= 700 ? 48 : 0; // margem do cartão em ecrãs largos
+  const available = document.documentElement.clientHeight - frame - 2; // folga de 2px contra arredondamentos
+  const needed = fitEl.getBoundingClientRect().height;
+  const zoom = needed > available ? Math.max(MIN_ZOOM, available / needed) : 1;
+  fitEl.style.zoom = String(Math.floor(zoom * 1000) / 1000);
+}
+const isTyping = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName ?? '');
+let lastWidth = innerWidth;
+fitToScreen();
+document.fonts?.ready.then(fitToScreen);
+addEventListener('load', fitToScreen);
+addEventListener('orientationchange', () => setTimeout(fitToScreen, 250));
+// O teclado virtual reduz a altura: só reajusta quando a largura muda ou não se está a escrever.
+addEventListener('resize', () => {
+  if (isTyping() && innerWidth === lastWidth) return;
+  lastWidth = innerWidth;
+  fitToScreen();
+});
+new MutationObserver(fitToScreen).observe(document.getElementById('rsvp-section')!, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
