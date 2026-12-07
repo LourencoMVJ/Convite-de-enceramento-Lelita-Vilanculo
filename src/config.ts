@@ -8,6 +8,6 @@ export const EVENT = {
   address: 'Matola, Moçambique',
   /** Ligação exacta do Google Maps (botão "Ver no mapa"). */
   mapUrl: 'https://maps.app.goo.gl/J3D2qwUfAHT7pUYx5?g_st=iw',
-  maxCompanions: 3,
+  maxCompanions: 2,
   timeZone: 'Africa/Maputo',
 } as const;
