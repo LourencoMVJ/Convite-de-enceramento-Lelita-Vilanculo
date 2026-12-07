@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Rsvp from '../components/Rsvp.astro';
+import { EVENT } from '../config';
+const base = import.meta.env.BASE_URL;
+---
+<Layout title={`Confirmação de presença | ${EVENT.title}`}>
+  <main class="screen">
+    <a class="back" id="back" href={base} aria-label="Voltar ao convite">
+      <img src={`${base}assets/ornaments/chevron-right.svg`} alt="" aria-hidden="true" />
+    </a>
+    <Rsvp />
+  </main>
+  <script>
+    import '../scripts/rsvp';
+    const guest = new URLSearchParams(location.search).get('nome');
+    const back = document.getElementById('back') as HTMLAnchorElement;
+    if (guest) back.href += `?nome=${encodeURIComponent(guest)}`;
+  </script>
+</Layout>
+<style>
+  .screen { position: relative; min-height: 100svh; animation: page-in .7s ease-out both;
+    background: radial-gradient(ellipse at 100% 0, #243f5955, transparent 65%), var(--navy); }
+  .back { position: absolute; z-index: 3; top: 18px; left: 14px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+  .back img { width: 22px; height: 22px; transform: scaleX(-1); }
+  @keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+</style>
