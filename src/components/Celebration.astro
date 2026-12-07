@@ -11,13 +11,8 @@ import Ornament from './Ornament.astro';
     <div class="dm"><span class="day" id="day">—</span><span class="month" id="month">—</span></div>
     <div class="year" id="year">—</div>
   </div>
-  <div class="starts">
-    <img class="wreath" src={a('images/celebration/golden-laurel-wreath.webp')} alt="" aria-hidden="true" width="900" height="797" loading="lazy" />
-    <div class="starts-text">
-      <div class="eyebrow">Início às</div>
-      <div class="time" id="hour">—</div>
-    </div>
-  </div>
+  <div class="eyebrow">Início às</div>
+  <div class="time" id="hour">—</div>
   <Ornament />
   <div class="eyebrow">Contagem decrescente</div>
   <div class="countdown" role="timer" aria-live="off">
@@ -35,9 +30,6 @@ import Ornament from './Ornament.astro';
   .day { font: 600 68px/1 var(--numerals); }
   .month { font: 500 34px/1 var(--numerals); text-transform: uppercase; }
   .year { font: 500 24px var(--numerals); letter-spacing: .24em; padding-left: .2em; }
-  .starts { position: relative; width: min(250px, 72%); aspect-ratio: 1245 / 1102; margin: 8px auto 0; display: grid; place-items: center; }
-  .wreath { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 14px #0008); }
-  .starts-text { position: relative; padding-bottom: 6%; }
   .time { font: 500 40px var(--numerals); color: var(--gold); }
   .countdown { font-variant-numeric: lining-nums; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 24px 0; }
   .countdown div { border: 1px solid #c8ac7855; border-radius: 8px; padding: 12px 2px; background: #0d1926a0; }
