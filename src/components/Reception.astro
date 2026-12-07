@@ -12,13 +12,16 @@ import Ornament from './Ornament.astro';
     <div class="eyebrow name">{EVENT.honoree}</div>
   </header>
   <div class="stage">
-    <div class="envelope" aria-hidden="true">
-      <img class="envelope-img" src={a('images/reception/ceremonial-envelope.webp')} alt="" width="1100" height="733" />
-      <div class="seal"><img src={a('images/honour/institutional-emblem.webp')} alt="" width="512" height="512" /></div>
-    </div>
+    <button class="envelope" id="envelope" type="button" aria-label="Toque no envelope para abrir o convite">
+      <span class="inside" aria-hidden="true"></span>
+      <span class="card" aria-hidden="true"></span>
+      <img class="layer body" src={a('images/reception/ceremonial-envelope.webp')} alt="" width="1100" height="733" />
+      <img class="layer flap" src={a('images/reception/ceremonial-envelope.webp')} alt="" width="1100" height="733" />
+      <span class="seal" aria-hidden="true"><img src={a('images/honour/institutional-emblem.webp')} alt="" width="512" height="512" /></span>
+    </button>
   </div>
   <footer class="foot">
-    <p id="greeting" class="muted">Temos a honra de convidá-lo.</p>
+    <p id="greeting" class="muted">Toque no envelope para abrir.</p>
     <button class="btn outline" id="open" type="button">Abrir convite <span aria-hidden="true">›</span></button>
   </footer>
 </section>
@@ -33,16 +36,36 @@ import Ornament from './Ornament.astro';
   .head :global(.ornament) { margin: clamp(6px, 1.6svh, 18px) auto; }
   .name { margin-top: clamp(8px, 1.6svh, 16px); font-size: clamp(9px, 1.5svh, 11px); letter-spacing: .2em; line-height: 1.6; }
   .stage { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; container-type: size; }
-  .envelope { position: relative; width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; filter: drop-shadow(0 20px 26px #000a);
-    transition: transform .7s cubic-bezier(.16,1,.3,1), opacity .6s; }
-  .envelope-img { width: 100%; height: 100%; display: block; border-radius: 4px; object-fit: contain; }
-  .seal { position: absolute; width: 25%; aspect-ratio: 1; left: 37.5%; top: 36%; border-radius: 50%; overflow: hidden;
-    box-shadow: 0 5px 14px #000a; transition: transform .6s, opacity .4s; }
+  .envelope { --v: 8% 10%; position: relative; width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; cursor: pointer;
+    perspective: 1100px; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 20px 26px #000a);
+    transition: transform .7s cubic-bezier(.16,1,.3,1), opacity .6s ease; }
+  .envelope:focus-visible { outline-offset: 8px; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 4px; pointer-events: none; }
+  /* O envelope é uma só imagem: o corpo e a aba são dois recortes dela, para a aba poder abrir. */
+  .body { clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 0, 94% 10%, 50% 68%, 6% 10%); }
+  .flap { clip-path: polygon(0 0, 100% 0, 94% 10%, 50% 68%, 6% 10%); transform-origin: 50% 9%; backface-visibility: hidden;
+    transition: transform .8s cubic-bezier(.55,.05,.25,1) .35s, opacity .35s ease 1s; }
+  .inside { position: absolute; inset: 0; clip-path: polygon(6% 9%, 94% 9%, 50% 68%);
+    background: linear-gradient(180deg, #050e18, #10253a); }
+  .card { position: absolute; left: 11%; right: 11%; top: 18%; height: 66%; border: 1px solid var(--gold); border-radius: 3px;
+    background: linear-gradient(160deg, #f4f1eb, #e2d6bb); box-shadow: inset 0 0 0 4px #f4f1eb, inset 0 0 0 5px #c8ac7899;
+    transition: transform .9s cubic-bezier(.16,1,.3,1) .85s; }
+  .seal { position: absolute; width: 25%; aspect-ratio: 1; left: 37.5%; top: 36%; border-radius: 50%; overflow: hidden; pointer-events: none;
+    box-shadow: 0 5px 14px #000a; transition: transform .45s cubic-bezier(.5,0,.75,0), opacity .3s ease .15s; animation: seal-pulse 2.6s ease-in-out infinite; }
   .seal img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  @keyframes seal-pulse { 50% { transform: scale(1.06); box-shadow: 0 5px 22px #c8ac7866; } }
+  .envelope:hover .seal { transform: scale(1.06); }
   .foot p { margin-bottom: clamp(8px, 2svh, 18px); font-size: clamp(13px, 2svh, 15px); }
   .foot :global(.btn) { max-width: 270px; min-height: clamp(44px, 6.5svh, 52px); margin: auto; border-radius: 40px; }
-  .opening.opening-out .envelope { transform: translateY(-14px) scale(1.08); opacity: 0; }
-  .opening.opening-out .seal { transform: scale(1.4) rotate(18deg); opacity: 0; }
+  /* Sequência: selo salta -> aba abre -> carta sobe -> cena esmaece e o convite aparece. */
+  .opening { transition: opacity .6s ease; }
+  .opening.opening-out .seal { animation: none; transform: scale(1.5) rotate(20deg); opacity: 0; }
+  .opening.opening-out .flap { transform: rotateX(-105deg); opacity: 0; }
+  .opening.opening-out .card { transform: translateY(-34%); }
+  .opening.opening-out .envelope { cursor: default; }
+  .opening.opening-leave { opacity: 0; }
+  .opening.opening-leave .envelope { transform: scale(1.03); }
+  @media (prefers-reduced-motion: reduce) { .seal { animation: none; } }
   @media (min-width: 700px) { .opening { height: calc(100svh - 48px); border-radius: 22px; } }
 </style>
 <style is:global>

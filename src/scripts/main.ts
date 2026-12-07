@@ -39,16 +39,28 @@ tick();
 setInterval(tick, 1000);
 
 /* ---------- Abertura do convite ---------- */
-$('open').addEventListener('click', () => {
+const OPEN_MS = reduceMotion ? 0 : 1700;   // selo + aba + carta
+const LEAVE_MS = reduceMotion ? 0 : 600;   // esmaecer para a página seguinte
+let opened = false;
+function openInvitation() {
+  if (opened) return;
+  opened = true;
   ($('open') as HTMLButtonElement).disabled = true;
+  ($('envelope') as HTMLButtonElement).disabled = true;
   $('opening').classList.add('opening-out');
   setTimeout(() => {
-    $('opening').hidden = true;
-    $('invitation').hidden = false;
-    window.scrollTo(0, 0);
-    $('invitation').focus({ preventScroll: true });
-  }, reduceMotion ? 0 : 650);
-});
+    $('opening').classList.add('opening-leave');
+    setTimeout(() => {
+      $('opening').hidden = true;
+      $('invitation').hidden = false;
+      $('invitation').classList.add('enter');
+      window.scrollTo(0, 0);
+      $('invitation').focus({ preventScroll: true });
+    }, LEAVE_MS);
+  }, OPEN_MS);
+}
+$('open').addEventListener('click', openInvitation);
+$('envelope').addEventListener('click', openInvitation);
 
 /* ---------- RSVP ---------- */
 let companions = 0;
