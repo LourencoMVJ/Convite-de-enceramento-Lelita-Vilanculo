@@ -19,12 +19,17 @@ const base = import.meta.env.BASE_URL;
   </script>
 </Layout>
 <style>
-  .screen { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; animation: page-in .7s ease-out both;
+  .screen { position: relative; min-height: var(--stable-h, 100svh); display: flex; flex-direction: column; justify-content: center; animation: page-in .7s ease-out both;
     background: radial-gradient(ellipse at 100% 0, #243f5955, transparent 65%), var(--navy); }
   .fit { width: 100%; }
   .back { position: absolute; z-index: 3; top: 18px; left: 14px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
   .back img { width: 22px; height: 22px; transform: scaleX(-1); }
-  @media (min-width: 700px) { .screen { min-height: calc(100svh - 48px); } }
+  @media (min-width: 700px) { .screen { min-height: calc(var(--stable-h, 100svh) - 48px); } }
   @keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+</style>
+<style is:global>
+  /* O teclado só reduz a área visível: sem barra de scroll a roubar largura, o layout não se mexe. */
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
 </style>

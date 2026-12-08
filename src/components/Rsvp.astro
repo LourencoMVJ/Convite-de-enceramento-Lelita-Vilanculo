@@ -129,26 +129,23 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
   .crest { position: relative; margin: 40px auto 0; width: 150px; opacity: .55; }
   .wreath { width: 100%; height: auto; display: block; }
   .crest-emblem { position: absolute; left: 50%; top: 52%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; object-fit: cover; filter: grayscale(.4); }
-  /* Ecrãs baixos: só compacta o espaço vertical (o desenho não muda); o resto é ajustado por escala em rsvp.ts. */
-  @media (max-height: 1080px) {
-    .rsvp { padding: 60px 26px 28px; }
-    .rsvp :global(.icon-gold) { width: 34px; height: 34px; margin-bottom: 8px; }
-    h2 { font-size: 34px; }
-    .rsvp :global(.ornament) { margin: 12px auto; }
-    form { margin-top: 16px; gap: 12px; }
-    .field, fieldset { gap: 6px; }
-    input[type=text], textarea { padding-top: 10px; padding-bottom: 10px; }
-    .control svg { top: 10px; }
-    .choice { min-height: 46px; padding: 8px; }
-    .stepper button { height: 40px; }
-    textarea { height: 64px; resize: none; }
-    .btn { min-height: 48px; }
-    .crest { margin-top: 18px; width: 110px; }
-  }
-  @media (max-height: 720px) {
-    .rsvp { padding-top: 54px; }
-    .hint, .crest { display: none; }
-    form { gap: 10px; }
-    textarea { height: 52px; }
-  }
+  /* Densidade fixada UMA vez no arranque (rsvp.ts), a partir da altura sem teclado.
+     Não usa @media de altura: assim o teclado virtual não faz o layout mudar. */
+    :global(html:is([data-density=compact],[data-density=tight])) .rsvp { padding: 60px 26px 28px; }
+    :global(html:is([data-density=compact],[data-density=tight])) .rsvp :global(.icon-gold) { width: 34px; height: 34px; margin-bottom: 8px; }
+    :global(html:is([data-density=compact],[data-density=tight])) h2 { font-size: 34px; }
+    :global(html:is([data-density=compact],[data-density=tight])) .rsvp :global(.ornament) { margin: 12px auto; }
+    :global(html:is([data-density=compact],[data-density=tight])) form { margin-top: 16px; gap: 12px; }
+    :global(html:is([data-density=compact],[data-density=tight])) .field, :global(html:is([data-density=compact],[data-density=tight])) fieldset { gap: 6px; }
+    :global(html:is([data-density=compact],[data-density=tight])) input[type=text], :global(html:is([data-density=compact],[data-density=tight])) textarea { padding-top: 10px; padding-bottom: 10px; }
+    :global(html:is([data-density=compact],[data-density=tight])) .control svg { top: 10px; }
+    :global(html:is([data-density=compact],[data-density=tight])) .choice { min-height: 46px; padding: 8px; }
+    :global(html:is([data-density=compact],[data-density=tight])) .stepper button { height: 40px; }
+    :global(html:is([data-density=compact],[data-density=tight])) textarea { height: 64px; resize: none; }
+    :global(html:is([data-density=compact],[data-density=tight])) .btn { min-height: 48px; }
+    :global(html:is([data-density=compact],[data-density=tight])) .crest { margin-top: 18px; width: 110px; }
+    :global(html[data-density=tight]) .rsvp { padding-top: 54px; }
+    :global(html[data-density=tight]) .hint, :global(html[data-density=tight]) .crest { display: none; }
+    :global(html[data-density=tight]) form { gap: 10px; }
+    :global(html[data-density=tight]) textarea { height: 52px; }
 </style>

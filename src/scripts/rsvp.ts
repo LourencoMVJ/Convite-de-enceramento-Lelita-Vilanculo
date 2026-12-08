@@ -61,7 +61,7 @@ function finish(attendance: 'yes' | 'no', demo: boolean) {
   $('success-title').textContent = yes ? 'Presença confirmada!' : 'Resposta registada.';
   $('success-text').textContent = demo
     ? 'Modo de demonstração: a resposta não foi enviada à organização.'
-    : yes ? 'Obrigado pela sua resposta, Estaremos à sua espera!' : 'Obrigada por avisar. Vai fazer-nos falta!';
+    : yes ? 'Obrigado pela sua resposta, Estaremos à sua espera!' : 'Obrigado por avisar. Vai fazer-nos falta!';
   $('success-when').hidden = !yes;
   $('rsvp-head').hidden = true;
   form.hidden = true;
@@ -72,27 +72,36 @@ function finish(attendance: 'yes' | 'no', demo: boolean) {
 
 
 /* ---------- Encaixe no ecrã (sem scroll em qualquer telemóvel) ---------- */
+// A altura é medida UMA vez (sem teclado) e só volta a ser medida se a largura mudar (rodar o telemóvel).
+// O teclado virtual só altera a altura, por isso nunca provoca novo ajuste.
 const MIN_ZOOM = 0.5;
 const fitEl = document.getElementById('fit') as HTMLElement | null;
+const root = document.documentElement;
+let stableWidth = 0;
+let stableHeight = 0;
+
+function measureViewport() {
+  stableWidth = innerWidth;
+  stableHeight = root.clientHeight;
+  root.style.setProperty('--stable-h', `${stableHeight}px`);
+  root.dataset.density = stableHeight <= 720 ? 'tight' : stableHeight <= 1080 ? 'compact' : 'roomy';
+}
+
 function fitToScreen() {
   if (!fitEl) return;
   fitEl.style.zoom = '1';
-  const frame = innerWidth >= 700 ? 48 : 0; // margem do cartão em ecrãs largos
-  const available = document.documentElement.clientHeight - frame - 2; // folga de 2px contra arredondamentos
+  const frame = stableWidth >= 700 ? 48 : 0; // margem do cartão em ecrãs largos
+  const available = stableHeight - frame - 2; // folga de 2px contra arredondamentos
   const needed = fitEl.getBoundingClientRect().height;
   const zoom = needed > available ? Math.max(MIN_ZOOM, available / needed) : 1;
   fitEl.style.zoom = String(Math.floor(zoom * 1000) / 1000);
 }
-const isTyping = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName ?? '');
-let lastWidth = innerWidth;
-fitToScreen();
+
+function remeasure() { measureViewport(); fitToScreen(); }
+
+remeasure();
 document.fonts?.ready.then(fitToScreen);
 addEventListener('load', fitToScreen);
-addEventListener('orientationchange', () => setTimeout(fitToScreen, 250));
-// O teclado virtual reduz a altura: só reajusta quando a largura muda ou não se está a escrever.
-addEventListener('resize', () => {
-  if (isTyping() && innerWidth === lastWidth) return;
-  lastWidth = innerWidth;
-  fitToScreen();
-});
+addEventListener('orientationchange', () => setTimeout(remeasure, 300));
+addEventListener('resize', () => { if (innerWidth !== stableWidth) remeasure(); }); // altura (teclado) é ignorada
 new MutationObserver(fitToScreen).observe(document.getElementById('rsvp-section')!, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
