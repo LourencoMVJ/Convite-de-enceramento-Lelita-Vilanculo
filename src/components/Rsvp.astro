@@ -74,10 +74,6 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
     </div>
   </div>
 
-  <div class="crest" aria-hidden="true">
-    <img class="wreath" src={a('ornaments/golden-laurels.svg')} alt="" />
-    <img class="crest-emblem" src={a('images/honour/institutional-emblem.webp')} alt="" width="256" height="256" />
-  </div>
 </section>
 <style>
   .rsvp { text-align: center; padding: 72px 26px 56px; }
@@ -128,9 +124,6 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
   .phone:hover { background: #c8ac7820; }
   @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .seal-ok { animation: none; } }
-  .crest { position: relative; margin: 40px auto 0; width: 150px; opacity: .55; }
-  .wreath { width: 100%; height: auto; display: block; }
-  .crest-emblem { position: absolute; left: 50%; top: 52%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; object-fit: cover; filter: grayscale(.4); }
   /* Densidade fixada UMA vez no arranque (rsvp.ts), a partir da altura sem teclado.
      Não usa @media de altura: assim o teclado virtual não faz o layout mudar. */
     :global(html:is([data-density=compact],[data-density=tight])) .rsvp { padding: 60px 26px 28px; }
@@ -145,9 +138,8 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
     :global(html:is([data-density=compact],[data-density=tight])) .stepper button { height: 40px; }
     :global(html:is([data-density=compact],[data-density=tight])) textarea { height: 64px; resize: none; }
     :global(html:is([data-density=compact],[data-density=tight])) .btn { min-height: 48px; }
-    :global(html:is([data-density=compact],[data-density=tight])) .crest { margin-top: 18px; width: 110px; }
     :global(html[data-density=tight]) .rsvp { padding-top: 54px; }
-    :global(html[data-density=tight]) .hint, :global(html[data-density=tight]) .crest { display: none; }
+    :global(html[data-density=tight]) .hint { display: none; }
     :global(html[data-density=tight]) form { gap: 10px; }
     :global(html[data-density=tight]) textarea { height: 52px; }
 </style>
