@@ -57,17 +57,20 @@ form.addEventListener('submit', async (ev) => {
 });
 
 function finish(attendance: 'yes' | 'no', demo: boolean) {
-  $('success-title').textContent = attendance === 'yes' ? 'Presença confirmada!' : 'Resposta registada.';
+  const yes = attendance === 'yes';
+  $('success-title').textContent = yes ? 'Presença confirmada!' : 'Resposta registada.';
   $('success-text').textContent = demo
     ? 'Modo de demonstração: a resposta não foi enviada à organização.'
-    : attendance === 'yes' ? 'Obrigado! Contamos consigo.' : 'Obrigado pela sua resposta.';
+    : yes ? 'Obrigada pela sua resposta. Estamos à sua espera!' : 'Obrigada por avisar. Vai fazer-nos falta!';
+  $('success-when').hidden = !yes;
+  $('rsvp-head').hidden = true;
   form.hidden = true;
   $('success').hidden = false;
   $('success').focus();
   $<HTMLButtonElement>('submit').disabled = false;
 }
 
-$('edit').addEventListener('click', () => { $('success').hidden = true; form.hidden = false; });
+$('edit').addEventListener('click', () => { $('success').hidden = true; $('rsvp-head').hidden = false; form.hidden = false; });
 
 /* ---------- Encaixe no ecrã (sem scroll em qualquer telemóvel) ---------- */
 const MIN_ZOOM = 0.5;
