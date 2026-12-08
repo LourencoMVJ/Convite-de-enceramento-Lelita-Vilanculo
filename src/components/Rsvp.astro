@@ -62,7 +62,6 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
     <p id="success-text" class="lead">Obrigada pela sua resposta.</p>
     <p class="when" id="success-when">{when}</p>
     <div class="contact">
-      <div class="eyebrow">Precisa de ajuda?</div>
       <p class="muted">Se necessário, contacte-nos:</p>
       <div class="phones">
         {EVENT.contacts.map((n) => (
@@ -73,7 +72,6 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
         ))}
       </div>
     </div>
-    <button id="edit" class="btn outline" type="button">Alterar resposta</button>
   </div>
 
   <div class="crest" aria-hidden="true">
@@ -126,7 +124,6 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
     color: var(--gold); text-decoration: none; font-weight: 600; letter-spacing: .06em; font-variant-numeric: tabular-nums; transition: background .2s; }
   .phone svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .phone:hover { background: #c8ac7820; }
-  .success .btn { margin-top: 8px; max-width: 240px; }
   @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .seal-ok { animation: none; } }
   .crest { position: relative; margin: 40px auto 0; width: 150px; opacity: .55; }

@@ -70,7 +70,6 @@ function finish(attendance: 'yes' | 'no', demo: boolean) {
   $<HTMLButtonElement>('submit').disabled = false;
 }
 
-$('edit').addEventListener('click', () => { $('success').hidden = true; $('rsvp-head').hidden = false; form.hidden = false; });
 
 /* ---------- Encaixe no ecrã (sem scroll em qualquer telemóvel) ---------- */
 const MIN_ZOOM = 0.5;
