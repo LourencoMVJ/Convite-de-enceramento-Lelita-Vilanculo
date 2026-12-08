@@ -10,7 +10,7 @@ export const EVENT = {
   mapUrl: 'https://maps.app.goo.gl/J3D2qwUfAHT7pUYx5?g_st=iw',
   maxCompanions: 2,
   /** Contactos mostrados no ecrã de sucesso. */
-  contacts: ['871961444', '8687773850'],
+  contacts: ['871961444', '868773850'],
   countryCode: '+258',
   timeZone: 'Africa/Maputo',
 } as const;
