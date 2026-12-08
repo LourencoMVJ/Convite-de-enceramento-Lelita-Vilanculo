@@ -75,7 +75,7 @@ function finish(attendance: 'yes' | 'no', demo: boolean) {
 // A altura é medida UMA vez (sem teclado) e só volta a ser medida se a largura mudar (rodar o telemóvel).
 // O teclado virtual só altera a altura, por isso nunca provoca novo ajuste.
 const MIN_ZOOM = 0.5;
-const SIGNATURE_H = 22; // espaço reservado à assinatura "Powered by" no fundo
+const SIGNATURE_H = 32; // espaço reservado à assinatura "Powered by" no fundo
 const fitEl = document.getElementById('fit') as HTMLElement | null;
 const root = document.documentElement;
 let stableWidth = 0;
