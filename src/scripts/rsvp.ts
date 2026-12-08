@@ -61,7 +61,7 @@ function finish(attendance: 'yes' | 'no', demo: boolean) {
   $('success-title').textContent = yes ? 'Presença confirmada!' : 'Resposta registada.';
   $('success-text').textContent = demo
     ? 'Modo de demonstração: a resposta não foi enviada à organização.'
-    : yes ? 'Obrigada pela sua resposta. Estamos à sua espera!' : 'Obrigada por avisar. Vai fazer-nos falta!';
+    : yes ? 'Obrigado pela sua resposta, Estaremos à sua espera!' : 'Obrigada por avisar. Vai fazer-nos falta!';
   $('success-when').hidden = !yes;
   $('rsvp-head').hidden = true;
   form.hidden = true;
