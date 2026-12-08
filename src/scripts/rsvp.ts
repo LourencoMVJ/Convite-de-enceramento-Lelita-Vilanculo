@@ -75,6 +75,7 @@ function finish(attendance: 'yes' | 'no', demo: boolean) {
 // A altura é medida UMA vez (sem teclado) e só volta a ser medida se a largura mudar (rodar o telemóvel).
 // O teclado virtual só altera a altura, por isso nunca provoca novo ajuste.
 const MIN_ZOOM = 0.5;
+const SIGNATURE_H = 22; // espaço reservado à assinatura "Powered by" no fundo
 const fitEl = document.getElementById('fit') as HTMLElement | null;
 const root = document.documentElement;
 let stableWidth = 0;
@@ -91,7 +92,7 @@ function fitToScreen() {
   if (!fitEl) return;
   fitEl.style.zoom = '1';
   const frame = stableWidth >= 700 ? 48 : 0; // margem do cartão em ecrãs largos
-  const available = stableHeight - frame - 2; // folga de 2px contra arredondamentos
+  const available = stableHeight - frame - 2 - SIGNATURE_H; // folga de 2px contra arredondamentos
   const needed = fitEl.getBoundingClientRect().height;
   const zoom = needed > available ? Math.max(MIN_ZOOM, available / needed) : 1;
   fitEl.style.zoom = String(Math.floor(zoom * 1000) / 1000);
@@ -105,3 +106,22 @@ addEventListener('load', fitToScreen);
 addEventListener('orientationchange', () => setTimeout(remeasure, 300));
 addEventListener('resize', () => { if (innerWidth !== stableWidth) remeasure(); }); // altura (teclado) é ignorada
 new MutationObserver(fitToScreen).observe(document.getElementById('rsvp-section')!, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+
+/* ---------- Teclado virtual: o ecrã mantém o tamanho e o campo ativo fica visível ---------- */
+const isField = (el: Element | null): el is HTMLInputElement | HTMLTextAreaElement =>
+  !!el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'text'));
+
+function revealActiveField() {
+  const el = document.activeElement;
+  if (!isField(el)) return;
+  el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// O teclado demora a abrir: repete quando a área visível muda e, por segurança, após um instante.
+document.addEventListener('focusin', (e) => {
+  if (!isField(e.target as Element)) return;
+  setTimeout(revealActiveField, 120);
+  setTimeout(revealActiveField, 450);
+});
+window.visualViewport?.addEventListener('resize', () => { if (isField(document.activeElement)) revealActiveField(); });

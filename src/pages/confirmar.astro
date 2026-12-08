@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Rsvp from '../components/Rsvp.astro';
+import Powered from '../components/Powered.astro';
 import { EVENT } from '../config';
 const base = import.meta.env.BASE_URL;
 ---
@@ -10,6 +11,7 @@ const base = import.meta.env.BASE_URL;
       <img src={`${base}assets/ornaments/chevron-right.svg`} alt="" aria-hidden="true" />
     </a>
     <div id="fit" class="fit"><Rsvp /></div>
+    <Powered float />
   </main>
   <script>
     import '../scripts/rsvp';

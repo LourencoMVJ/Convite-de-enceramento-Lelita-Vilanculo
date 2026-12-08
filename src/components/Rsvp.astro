@@ -9,7 +9,7 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
     <img class="icon-gold" src={a('ornaments/calendar-check.svg')} alt="" aria-hidden="true" />
     <h2>Confirmação<br />de presença</h2>
     <Ornament />
-    <p>Confirme a sua presença na festa de graduação.</p>
+    <p>Confirme a sua presença na festa de graduação da Lelita.</p>
   </div>
 
   <form id="rsvp" novalidate>
@@ -88,6 +88,8 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
   .control { position: relative; display: block; }
   .control svg { position: absolute; left: 14px; top: 13px; width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
   input[type=text], textarea { display: block; width: 100%; border: 1px solid #a4bdd266; border-radius: 8px; padding: 13px 13px 13px 46px; background: #0d1926; color: var(--ivory); transition: border-color .2s, box-shadow .2s; resize: vertical; }
+  /* 16px evita o zoom automático do iOS ao tocar num campo (o ecrã não pode mudar de tamanho) */
+  input[type=text], textarea { font-size: 16px; }
   input[type=text]::placeholder, textarea::placeholder { color: #a4bdd2a0; }
   input[type=text]:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #c8ac7822; outline: none; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

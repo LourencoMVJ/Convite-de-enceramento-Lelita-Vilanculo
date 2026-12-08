@@ -6,7 +6,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 const guest = (params.get('nome') ?? '').trim().slice(0, 100);
 if (guest) {
-  $('greeting').textContent = `Para ${guest}, com especial consideração.`;
+  $('greeting').textContent = `Para ${guest}, com carinho e gratidão.`;
 }
 
 /* ---------- Data, local e contagem decrescente ---------- */

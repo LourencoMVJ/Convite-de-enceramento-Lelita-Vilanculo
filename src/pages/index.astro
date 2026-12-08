@@ -5,6 +5,7 @@ import Honour from '../components/Honour.astro';
 import Celebration from '../components/Celebration.astro';
 import Venue from '../components/Venue.astro';
 import RsvpCta from '../components/RsvpCta.astro';
+import Powered from '../components/Powered.astro';
 import { EVENT } from '../config';
 ---
 <Layout title={`${EVENT.title} | Convite`}>
@@ -14,7 +15,7 @@ import { EVENT } from '../config';
     <Celebration />
     <Venue />
     <RsvpCta />
-    <footer>Convite privado</footer>
+    <footer>Convite pessoal e intransmissível<Powered /></footer>
   </main>
   <script>
     import '../scripts/main';
@@ -24,5 +25,5 @@ import { EVENT } from '../config';
   main.enter { animation: page-in .8s ease-out both; }
   @keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { main.enter { animation: none; } }
-  footer { text-align: center; padding: 26px; font-size: 11px; color: var(--light); }
+  footer { text-align: center; padding: 26px 26px 10px; font-size: 11px; color: var(--light); }
 </style>

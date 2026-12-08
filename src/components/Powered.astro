@@ -1,0 +1,16 @@
+---
+/** Assinatura discreta. `float` fixa-a no fundo do ecrã sem ocupar espaço no layout. */
+interface Props { float?: boolean }
+const { float = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<div class:list={['powered', { float }]}>
+  <span>Powered by</span>
+  <img src={`${base}assets/brand/lomavi-white.webp`} alt="LOMAVI" width="345" height="107" loading="lazy" />
+</div>
+<style>
+  .powered { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 0; opacity: .5; pointer-events: none;
+    font-size: 8px; letter-spacing: .22em; text-transform: uppercase; color: var(--light); }
+  .powered img { height: 12px; width: auto; display: block; }
+  .powered.float { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 2; padding: 0; }
+</style>
