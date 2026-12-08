@@ -1,14 +1,7 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-
 const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
 const anonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
 
 export const isSupabaseConfigured = Boolean(url && anonKey);
-
-/** Só usa a chave `anon` (pública); o acesso é restringido por RLS (ver supabase/schema.sql). */
-export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(url!, anonKey!, { auth: { persistSession: false } })
-  : null;
 
 export type RsvpRow = {
   name: string;
@@ -17,9 +10,23 @@ export type RsvpRow = {
   notes: string | null;
 };
 
+/**
+ * Grava a resposta com um único POST à API REST do Supabase.
+ * Usa só a chave pública (anon/publishable): o RLS só permite INSERT (ver supabase/schema.sql).
+ * Sem o SDK, a página de confirmação carrega ~220 KB menos de JavaScript.
+ */
 export async function submitRsvp(row: RsvpRow): Promise<{ ok: boolean; demo: boolean }> {
-  if (!supabase) return { ok: true, demo: true };
-  const { error } = await supabase.from('rsvps').insert(row);
-  if (error) throw error;
+  if (!isSupabaseConfigured) return { ok: true, demo: true };
+  const res = await fetch(`${url}/rest/v1/rsvps`, {
+    method: 'POST',
+    headers: {
+      apikey: anonKey!,
+      Authorization: `Bearer ${anonKey}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal',
+    },
+    body: JSON.stringify(row),
+  });
+  if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
   return { ok: true, demo: false };
 }

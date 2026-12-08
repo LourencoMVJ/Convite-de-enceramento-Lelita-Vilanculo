@@ -3,9 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import Rsvp from '../components/Rsvp.astro';
 import Powered from '../components/Powered.astro';
 import { EVENT } from '../config';
+import cormorant from '../fonts/cormorant-garamond-500.woff2?url';
+import manrope from '../fonts/manrope-400.woff2?url';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title={`Confirmação de presença | ${EVENT.title}`}>
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={cormorant} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={manrope} crossorigin />
+  </Fragment>
   <main class="screen">
     <a class="back" id="back" href={base} aria-label="Voltar ao convite">
       <img src={`${base}assets/ornaments/chevron-right.svg`} alt="" aria-hidden="true" />

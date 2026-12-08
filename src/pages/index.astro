@@ -7,8 +7,18 @@ import Venue from '../components/Venue.astro';
 import RsvpCta from '../components/RsvpCta.astro';
 import Powered from '../components/Powered.astro';
 import { EVENT } from '../config';
+import cormorant from '../fonts/cormorant-garamond-500.woff2?url';
+import manrope from '../fonts/manrope-400.woff2?url';
+const base = import.meta.env.BASE_URL;
 ---
 <Layout title={`${EVENT.title} | Convite`}>
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={cormorant} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={manrope} crossorigin />
+    <link rel="preload" as="image" type="image/webp" href={`${base}assets/images/backgrounds/midnight-ceremonial-silk.webp`} fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={`${base}assets/images/reception/ceremonial-envelope.webp`} fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={`${base}assets/images/honour/institutional-emblem.webp`} />
+  </Fragment>
   <Reception />
   <main id="invitation" hidden tabindex="-1">
     <Honour />
