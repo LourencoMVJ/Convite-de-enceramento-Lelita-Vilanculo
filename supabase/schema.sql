@@ -1,5 +1,5 @@
 -- =====================================================================
--- Convite de Graduação — Lelita Lourenço Macilau Vilanculo
+-- Convite de Graduação — Lelita Lourenço Vilanculo David
 -- Estrutura da base de dados (Supabase / PostgreSQL)
 --
 -- Como usar: Supabase → SQL Editor → New query → colar tudo → Run.

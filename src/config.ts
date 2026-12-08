@@ -1,7 +1,7 @@
 /** Dados do evento. Substituir antes de publicar. */
 export const EVENT = {
   title: 'Festa de Graduação',
-  honoree: 'Lelita Lourenço Macilau Vilanculo',
+  honoree: 'Lelita Lourenço Vilanculo David',
   /** ISO 8601 com fuso de Maputo (+02:00). */
   date: '2026-12-13T14:00:00+02:00',
   venue: 'Cidade da Matola',
