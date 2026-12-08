@@ -75,7 +75,6 @@ function finish(attendance: 'yes' | 'no', demo: boolean) {
 // A altura é medida UMA vez (sem teclado) e só volta a ser medida se a largura mudar (rodar o telemóvel).
 // O teclado virtual só altera a altura, por isso nunca provoca novo ajuste.
 const MIN_ZOOM = 0.5;
-const SIGNATURE_H = 32; // espaço reservado à assinatura "Powered by" no fundo
 const fitEl = document.getElementById('fit') as HTMLElement | null;
 const root = document.documentElement;
 let stableWidth = 0;
@@ -92,7 +91,7 @@ function fitToScreen() {
   if (!fitEl) return;
   fitEl.style.zoom = '1';
   const frame = stableWidth >= 700 ? 48 : 0; // margem do cartão em ecrãs largos
-  const available = stableHeight - frame - 2 - SIGNATURE_H; // folga de 2px contra arredondamentos
+  const available = stableHeight - frame - 2; // folga de 2px contra arredondamentos
   const needed = fitEl.getBoundingClientRect().height;
   const zoom = needed > available ? Math.max(MIN_ZOOM, available / needed) : 1;
   fitEl.style.zoom = String(Math.floor(zoom * 1000) / 1000);
