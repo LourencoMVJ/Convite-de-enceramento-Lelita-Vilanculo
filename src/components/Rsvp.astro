@@ -67,7 +67,7 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
         {EVENT.contacts.map((n) => (
           <a class="phone" href={`tel:${EVENT.countryCode}${n}`}>
             <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M6.6 3.5h3l1.4 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7 2 2 0 0 1 6.6 3.5z"/></svg>
-            <span>{n}</span>
+            <span><b>{EVENT.contactName}</b> · {n}</span>
           </a>
         ))}
       </div>
@@ -120,6 +120,7 @@ const when = new Intl.DateTimeFormat('pt-PT', { timeZone: EVENT.timeZone, day: '
   .phones { display: grid; gap: 8px; margin-top: 6px; }
   .phone { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; border: 1px solid var(--gold); border-radius: 8px;
     color: var(--gold); text-decoration: none; font-weight: 600; letter-spacing: .06em; font-variant-numeric: tabular-nums; transition: background .2s; }
+  .phone b { font-weight: 600; }
   .phone svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .phone:hover { background: #c8ac7820; }
   @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
